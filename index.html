@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pragyan Public School</title>
+
+  <!-- Color variables: Yellow #FFF7AE, Blue #01568D -->
+  <style>
+    :root{
+      --pr-yellow: #FFF7AE;
+      --pr-blue: #01568D;
+      --white: #ffffff;
+      --muted: #f4f6f8;
+      --max-width: 1100px;
+      --radius: 8px;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *{box-sizing: border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, var(--muted) 0%, #ffffff 100%);
+      color: #03304a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Container */
+    .wrap{
+      max-width: var(--max-width);
+      margin: 24px auto;
+      padding: 0 18px 60px;
+    }
+
+    /* Header / Navbar */
+    header.site-header{
+      background: var(--pr-blue);
+      color: var(--pr-yellow);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(1,86,141,0.12);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .brand img{
+      width:84px;
+      height:84px;
+      object-fit:contain;
+      background: var(--pr-yellow);
+      padding:8px;
+      border-radius:10px;
+      box-shadow: 0 4px 10px rgba(1,86,141,0.08) inset;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.6rem;
+      letter-spacing:1px;
+    }
+    .brand p{
+      margin:0;
+      font-size:0.92rem;
+      opacity:0.95;
+      font-weight:600;
+    }
+
+    nav.topnav{
+      margin-top:12px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    nav.topnav a{
+      text-decoration:none;
+      color:var(--pr-yellow);
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:600;
+      background: rgba(255,247,174,0.06);
+      transition: background .18s ease, transform .12s ease;
+    }
+    nav.topnav a:hover{ background: rgba(255,247,174,0.12); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:18px;
+      margin-top:18px;
+    }
+    .hero-card{
+      background: var(--white);
+      padding:18px;
+      border-radius:12px;
+      box-shadow: 0 8px 24px rgba(2,40,60,0.06);
+    }
+    .hero-title{
+      font-size:1.28rem;
+      margin:0 0 8px 0;
+      color: var(--pr-blue);
+    }
+    .hero-sub{
+      margin:0 0 16px 0;
+      color:#334a5a;
+    }
+    .cta-row{ display:flex; gap:10px; flex-wrap:wrap; }
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+      letter-spacing:.4px;
+    }
+    .btn-primary{
+      background: var(--pr-blue);
+      color: var(--pr-yellow);
+      border: 2px solid rgba(1,86,141,0.95);
+    }
+    .btn-outline{
+      background: transparent;
+      color: var(--pr-blue);
+      border: 2px solid var(--pr-blue);
+    }
+
+    /* Quick info card */
+    .info-grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .info{
+      background: linear-gradient(180deg, var(--pr-yellow), #fff);
+      border-radius:10px;
+      padding:12px;
+      text-align:center;
+      font-weight:700;
+      color:var(--pr-blue);
+      box-shadow: 0 6px 14px rgba(1,86,141,0.04);
+    }
+
+    /* Right column - Admission / Contact box */
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .side .card{
+      background: linear-gradient(180deg,#fff,var(--pr-yellow));
+      padding:14px;
+      border-radius:10px;
+      box-shadow: 0 8px 18px rgba(1,86,141,0.06);
+    }
+    .contact-list{list-style:none;padding:0;margin:0;font-weight:600}
+    .contact-list li{padding:6px 0;border-bottom: 1px dashed rgba(1,86,141,0.06)}
+
+    /* Sections */
+    section{
+      margin-top:18px;
+    }
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+    }
+    .card{
+      background: #fff;
+      padding:16px;
+      border-radius:10px;
+      box-shadow: 0 10px 26px rgba(2,40,60,0.04);
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:8px;
+    }
+    .gallery img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:8px;
+    }
+
+    /* Footer */
+    footer{
+      margin-top:26px;
+      text-align:center;
+      color:#234455;
+      font-size:0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{ grid-template-columns: 1fr; }
+      .info-grid{ grid-template-columns: repeat(2,1fr); }
+      .gallery{ grid-template-columns: repeat(2,1fr); }
+      .two-col{ grid-template-columns: 1fr; }
+    }
+    @media (max-width:480px){
+      .info-grid{ grid-template-columns: 1fr; }
+      nav.topnav a{ padding:7px; font-size:.9rem; }
+      .brand img{ width:64px; height:64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <!-- Replace logo.png with the provided image file -->
+        <img src="logo.png" alt="Pragyan Public School Logo" />
+        <div>
+          <h1>Pragyan Public School</h1>
+          <p>Excellence | अनुशासनम् · अभ्यासः · प्रतिभा</p>
+          <nav class="topnav" aria-label="Main Navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#academics">Academics</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero">
+      <div class="hero-card">
+        <h2 class="hero-title">Welcome to Pragyan Public School</h2>
+        <p class="hero-sub">A nurturing environment for disciplined learning, creative growth and holistic development.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#admissions">Apply Now</a>
+          <a class="btn btn-outline" href="#contact">Enquire</a>
+        </div>
+
+        <div class="info-grid" aria-hidden="false">
+          <div class="info">
+            <div>Affiliation</div>
+            <div style="font-size:1.18rem;margin-top:6px">CBSE</div>
+          </div>
+          <div class="info">
+            <div>Grades</div>
+            <div style="font-size:1.18rem;margin-top:6px">Nursery — 12</div>
+          </div>
+          <div class="info">
+            <div>Established</div>
+            <div style="font-size:1.18rem;margin-top:6px">2010</div>
+          </div>
+        </div>
+
+        <section id="about" style="margin-top:14px">
+          <div class="card">
+            <h3>About The School</h3>
+            <p>
+              Pragyan Public School aims to provide a balanced education that nurtures academic excellence, moral values, and creative pursuits.
+              Our curriculum blends modern pedagogy with character building activities and co-curricular programs.
+            </p>
+            <ul>
+              <li>Experienced & caring faculty</li>
+              <li>Focused academic programs and remedial support</li>
+              <li>Safe campus with smart classrooms & labs</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="academics">
+          <div class="card" style="margin-top:12px">
+            <h3>Academics & Activities</h3>
+            <p><strong>Core:</strong> Strong fundamentals in Maths, Science, Languages; continuous assessments and individual feedback.</p>
+            <p><strong>Co-curricular:</strong> Music, Art, Sports, Debate, Robotics and Clubs to foster talents.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="side">
+        <div class="card">
+          <h4 style="margin-top:0">Admissions 2025-26</h4>
+          <p style="margin:6px 0 12px 0">Open for new admissions. Limited seats in lower classes. Apply early.</p>
+          <a class="btn btn-primary" href="#admissions" style="display:inline-block">Admission Form</a>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-top:0">Contact Info</h4>
+          <ul class="contact-list">
+            <li><strong>Phone:</strong> +91-XXXXXXXXXX</li>
+            <li><strong>Email:</strong> info@pragyanpublicschool.edu</li>
+            <li><strong>Address:</strong> Pragyan Public School, Sample Road, Jewar, Gautam Buddha Nagar, UP</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-top:0">Quick Links</h4>
+          <p style="margin:0"><a href="#gallery" class="btn btn-outline" style="display:inline-block">View Gallery</a></p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- TWO COLUMN: Programs & Notices -->
+    <section class="two-col">
+      <div class="card" id="admissions">
+        <h3>Admissions & Fee Structure</h3>
+        <p><strong>How to apply:</strong> Download the form, fill and submit along with required documents. Interviews for select classes.</p>
+        <ol>
+          <li>Download application</li>
+          <li>Attach DOB proof & passport photo</li>
+          <li>Submit at school office / online</li>
+        </ol>
+        <p style="margin-top:10px"><strong>Note:</strong> Exact fees vary by class — contact the office for details.</p>
+      </div>
+
+      <div class="card" id="news">
+        <h3>Latest Notices</h3>
+        <ul>
+          <li>Term exams schedule released — check noticeboard</li>
+          <li>Inter-school sports meet on 15th December</li>
+          <li>Parent teacher meeting (PTM) — 5th November</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" style="margin-top:18px">
+      <h3 style="margin-bottom:10px;color:var(--pr-blue)">Gallery</h3>
+      <div class="gallery card">
+        <!-- Replace these with real images -->
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="school image 1">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="school image 2">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="school image 3">
+        <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="school image 4">
+        <img src="https://images.unsplash.com/photo-1532619675605-9f1f9b6b3f1b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5" alt="school image 5">
+        <img src="https://images.unsplash.com/photo-1543001903-8c6f8bd6b8f3?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6" alt="school image 6">
+      </div>
+    </section>
+
+    <!-- Contact / Map -->
+    <section id="contact" style="margin-top:18px">
+      <div class="card">
+        <h3>Contact Us</h3>
+        <p>For admissions and enquiries contact our office or use the form below.</p>
+
+        <form style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px" onsubmit="event.preventDefault();alert('Form submitted (demo)');">
+          <input type="text" name="name" placeholder="Full name" required style="padding:10px;border-radius:8px;border:1px solid #e1e8ee">
+          <input type="email" name="email" placeholder="Email" required style="padding:10px;border-radius:8px;border:1px solid #e1e8ee">
+          <input type="tel" name="phone" placeholder="Phone" style="padding:10px;border-radius:8px;border:1px solid #e1e8ee">
+          <select name="class" style="padding:10px;border-radius:8px;border:1px solid #e1e8ee">
+            <option value="">Select class</option>
+            <option>Nursery</option><option>KG</option><option>1</option><option>2</option><option>3</option>
+          </select>
+          <textarea name="message" placeholder="Message" style="grid-column:1 / -1;padding:10px;border-radius:8px;border:1px solid #e1e8ee"></textarea>
+          <button class="btn btn-primary" style="grid-column:1 / -1; padding:12px 16px">Send Enquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--pr-blue)">Pragyan Public School</strong><br>
+          <small>Jewar, Gautam Buddha Nagar, Uttar Pradesh</small>
+        </div>
+        <div style="text-align:right">
+          <small>© <span id="yr"></span> Pragyan Public School. All rights reserved.</small>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // small JS: set year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
